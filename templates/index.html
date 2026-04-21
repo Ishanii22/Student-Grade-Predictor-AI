@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade Predictor AI</title>
+    <style>
+        /* General page styling */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f4f7f6; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+        }
+        /* Card container for the predictor form */
+        .card { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 15px; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1); 
+            width: 380px; 
+            text-align: center; 
+        }
+        /* Styling for input fields */
+        input { 
+            width: 100%; 
+            padding: 12px; 
+            margin: 15px 0; 
+            border: 1px solid #ddd; 
+            border-radius: 8px; 
+            box-sizing: border-box; 
+            font-size: 16px;
+        }
+        /* Prediction button styling */
+        button { 
+            width: 100%; 
+            padding: 12px; 
+            background: #0077be; 
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 16px;
+            transition: background 0.3s ease;
+        }
+        button:hover {
+            background: #005fa3;
+        }
+        /* Result display styling */
+        .res { 
+            margin-top: 25px; 
+            font-size: 20px;
+            font-weight: bold; 
+            color: #0077be; 
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Grade Predictor AI</h2>
+        
+        <form action="/predict" method="POST">
+            <input type="number" name="attendance" placeholder="Attendance %" min="0" max="100" required>
+            <input type="number" name="marks" placeholder="Assignment Marks" min="0" max="100" required>
+            <button type="submit">Predict Now</button>
+        </form>
+
+        {% if prediction %}
+            <div class="res">Predicted Score: {{ prediction }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
